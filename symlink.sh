@@ -4,6 +4,14 @@ set -eu
 # このスクリプトの置き場所を基準にする（repo名やclone先が変わっても動く）
 CONFPATH="$(cd "$(dirname "$0")" && pwd)"
 
+echo "* cleanup stale symlinks"
+# 以前の構成で張っていて、今は使わないリンク（リンク切れのものだけ消す）
+for f in ~/.config/ghostty/config; do
+  if [ -L "$f" ] && [ ! -e "$f" ]; then
+    rm "$f" && echo "removed $f"
+  fi
+done
+
 echo "* symlink ($CONFPATH)"
 mkdir -p "$HOME/.config/nvim" "$HOME/.config/mise" "$HOME/.config/ripgrep" "$HOME/.claude"
 
