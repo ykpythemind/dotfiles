@@ -56,3 +56,8 @@ claude mcp add --scope user premiere-pro -- "$(mise where node@22)/bin/premiere-
 
 元の登録先: `$HOME/.local/share/mise/installs/node/22/bin/premiere-pro-mcp`。
 node のバージョンを上げると入れ直しが必要。
+
+### ableton-live（別PCで使用・詳細未確認）
+
+別PCで Ableton Live 用の MCP を使っている。パッケージ名と登録コマンドはまだ確認していない。
+その PC で `claude mcp list` と `claude mcp get <name>` を実行して、ここに追記する。
