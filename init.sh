@@ -14,10 +14,7 @@ if ! command -v mise >/dev/null; then
 fi
 mise install || echo "warning: mise install で失敗したツールがあります。'mise install' を再実行して確認してください。"
 
-echo "* git-gone"
-mkdir -p ~/.local/bin
-curl -fsL https://raw.githubusercontent.com/ykpythemind/git-gone/master/git-gone -o ~/.local/bin/git-gone &&
-  chmod +x ~/.local/bin/git-gone || echo "warning: git-gone のインストールに失敗しました"
+# マージ済みブランチの掃除は git 本体の `git branch --delete-merged`（2.56+）を使う
 
 echo "* gh"
 mise exec -- gh alias set --clobber --shell prcreate 'gh pr view -w || gh pr create -w' || true
