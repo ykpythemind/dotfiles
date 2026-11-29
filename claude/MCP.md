@@ -44,18 +44,17 @@ claude.ai の Settings > Connectors で接続する。アカウントに紐づ�
 
 ### premiere-pro
 
-Adobe Premiere Pro を操作する MCP。mise の node（22）にグローバルで入れた `premiere-pro-mcp` コマンドを使う。
+Adobe Premiere Pro を操作する MCP。mise で入れた node（`mise/config.toml` の `node = "lts"`）にグローバルで入れた `premiere-pro-mcp` コマンドを使う。
 
 ```sh
 # インストール（npm パッケージ名は要確認）
-mise exec node@22 -- npm install -g premiere-pro-mcp
+npm install -g premiere-pro-mcp
 
 # Claude Code に登録（PATH に頼らずフルパスで登録する）
-claude mcp add --scope user premiere-pro -- "$(mise where node@22)/bin/premiere-pro-mcp"
+claude mcp add --scope user premiere-pro -- "$(mise which premiere-pro-mcp)"
 ```
 
-元の登録先: `$HOME/.local/share/mise/installs/node/22/bin/premiere-pro-mcp`。
-node のバージョンを上げると入れ直しが必要。
+node のバージョンを上げるとパスが変わるので、入れ直して登録し直す（`claude mcp remove premiere-pro` してから上の2行）。
 
 ### ableton-live（別PCで使用・詳細未確認）
 
