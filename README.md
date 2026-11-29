@@ -1,42 +1,32 @@
 # dotfiles
 
-```
+AI（Claude アプリ / Claude Code）中心の作業向けに最小限にした設定。
+
+- CLI ツールは [mise](https://mise.jdx.dev/) で管理する（`mise/config.toml`）
+- Homebrew は mise で入れにくいものだけ（`Brewfile`）
+- 使っている MCP・コネクタ・プラグインは `claude/MCP.md` にまとめる
+
+## Setup
+
+```sh
 git clone git@github.com:ykpythemind/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-```
 
-homebrew を入れる
-
-```
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
-cd ~/dotfiles
+# Homebrew
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 brew bundle
-```
 
-init script
-
-```
+# symlink と mise install
 sh ./init.sh
 ```
 
-## zsh
+clone 先や repo 名が変わっても動くように、パスはスクリプトの場所から決めている。
 
-### Setup
+### zsh をログインシェルにする
 
-Mac OS
-
-```
-sudo vim /etc/shells # `brew --prefix zsh` の結果を追加
-chsh -s `brew --prefix zsh`
+```sh
+echo "$(brew --prefix)/bin/zsh" | sudo tee -a /etc/shells
+chsh -s "$(brew --prefix)/bin/zsh"
 ```
 
-## 他
-
-- Mac app
-  - https://scrapbox.io/ykpythemind/Mac%E3%81%AB%E5%85%A5%E3%82%8C%E3%81%A6%E3%82%8B%E3%82%A2%E3%83%97%E3%83%AA
-- font
-  - nerd font
-    - brew tap homebrew/cask-fonts
-    - brew install --cask font-hack-nerd-font
-  - SF Mono https://developer.apple.com/fonts/
-  - Cica https://github.com/miiton/Cica
+マシン固有の設定（PATH 追加など）は `~/.zshrc.local` に書く。
